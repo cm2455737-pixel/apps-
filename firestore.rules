@@ -1,0 +1,118 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidService(s) {
+      return s in ['Corte clásico', 'Corte + barba', 'Arreglo de barba', 'Corte infantil'];
+    }
+
+    function isValidBarber(b) {
+      return b in ['Catrin', 'Marco', 'Javi', 'Diego', 'Rafa', 'Leo'];
+    }
+
+    function isValidTime(t) {
+      return t in ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
+    }
+
+    function isValidDateStr(d) {
+      return d is string && d.size() == 10 && d.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidBooking(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 70 &&
+             isValidService(data.serviceName) &&
+             isValidBarber(data.barber) &&
+             data.anyBarber is bool &&
+             isValidDateStr(data.date) &&
+             isValidTime(data.time) &&
+             data.price is int && data.price >= 20 && data.price <= 40 &&
+             data.duration is string && data.duration.size() >= 1 && data.duration.size() <= 20 &&
+             data.status in ['pending', 'cancelled'] &&
+             isValidId(data.slotId) &&
+             (!('clientPhone' in data) || (data.clientPhone is string && data.clientPhone.size() >= 7 && data.clientPhone.size() <= 25)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 200)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSlot(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             isValidId(data.bookingId) &&
+             isValidDateStr(data.date) &&
+             isValidTime(data.time) &&
+             isValidBarber(data.barber) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isSignedIn() && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+      allow create: if isSignedIn() &&
+                       isValidId(bookingId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'pending' &&
+                       incoming().keys().hasAll([
+                         'userId', 'clientName', 'serviceName', 'barber', 'anyBarber',
+                         'date', 'time', 'price', 'duration', 'status', 'slotId',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'clientName', 'clientPhone', 'serviceName', 'barber', 'anyBarber',
+                         'date', 'time', 'price', 'duration', 'status', 'slotId',
+                         'notes', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidBooking(incoming()) &&
+                       existsAfter(/databases/$(database)/documents/slots/$(incoming().slotId));
+
+      allow update: if isSignedIn() &&
+                       existing().userId == request.auth.uid &&
+                       isValidId(bookingId) &&
+                       isValidBooking(incoming()) &&
+                       existing().status != 'cancelled' &&
+                       incoming().status == 'cancelled' &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isValidId(bookingId) && existing().userId == request.auth.uid;
+    }
+
+    match /slots/{slotId} {
+      allow get: if isSignedIn() && isValidId(slotId);
+      allow list: if isSignedIn() && resource.data.date is string && resource.data.date.size() == 10;
+
+      allow create: if isSignedIn() &&
+                       isValidId(slotId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'bookingId', 'date', 'time', 'barber', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'bookingId', 'date', 'time', 'barber', 'createdAt']) &&
+                       isValidSlot(incoming()) &&
+                       existsAfter(/databases/$(database)/documents/bookings/$(incoming().bookingId));
+
+      allow update: if false;
+
+      allow delete: if isSignedIn() && isValidId(slotId) && existing().userId == request.auth.uid;
+    }
+  }
+}

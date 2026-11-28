@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Catrin Barber</string>
+    <string name="brand_title">CATRIN MEN\'S</string>
+    <string name="brand_subtitle">BARBERSHOP</string>
+    <string name="hero_eyebrow">Tradición · Estilo · Precisión</string>
+    <string name="hero_headline">Tu estilo merece su momento.</string>
+    <string name="hero_description">Cortes clásicos, estilo impecable y atención personalizada. Elige tu servicio, encuentra el horario ideal y prepárate para salir impecable.</string>
+    <string name="shop_hours">Lun – Sáb · 9:15 a. m. – 8:00 p. m.</string>
+    <string name="shop_instagram_handle">\@catrin_mens_barbershop</string>
+    <string name="sign_in_phone">Entrar con teléfono</string>
+    <string name="sign_out">Cerrar sesión</string>
+    <string name="policy_notice">Quien no avise ni se presente pagará el monto total del servicio perdido. Cancela al menos 3 horas antes para dar tiempo a reasignar tu cita.</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_book">Reservar</string>
+    <string name="nav_appointments">Citas</string>
+    <string name="nav_team">Equipo</string>
+    <string name="nav_gallery">Galería</string>
+    <string name="daniel_title">Daniel</string>
+    <string name="daniel_subtitle">Asistente virtual de Catrin</string>
+    <string name="widget_description">Próxima cita, disponibilidad y acceso rápido a Catrin Men\'s Barbershop.</string>
+</resources>

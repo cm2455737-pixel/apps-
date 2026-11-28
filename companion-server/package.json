@@ -1,0 +1,13 @@
+{
+  "name": "catrin-barbershop",
+  "version": "1.0.0",
+  "description": "Catrin Men's Barbershop - reserva de citas con API local",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='.5' stop-color='%23fbbf24'/%3E%3Cstop offset='1' stop-color='%23fb7185'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307090f'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='url(%23g)'%3EC%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Catrin Men's Barbershop. Acceso con número telefónico, cortes clásicos, estilo moderno y reserva de citas en línea.">
+  <title>Catrin Men's Barbershop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #07090f;
+      --panel: rgba(21, 25, 37, 0.72);
+      --panel-strong: rgba(30, 36, 54, 0.85);
+      --gold: #e0a43a;
+      --gold-light: #fde68a;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --indigo: #818cf8;
+      --coral: #fb7185;
+      --muted: #94a3b8;
+      --line: rgba(56, 189, 248, .28);
+      --display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      font-weight: 400;
+      letter-spacing: .01em;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56,189,248,.16), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(251,191,36,.15), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(129,140,248,.14), transparent 44%),
+        var(--ink);
+      color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+    section { scroll-margin-top: 86px; }
+    h1, h2, h3, .font-display { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; }
+    .gradient-text {
+      background: linear-gradient(125deg, #f8fafc 0%, #fde68a 38%, #38bdf8 72%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .glass-card {
+      background: linear-gradient(155deg, rgba(30,36,54,.74), rgba(16,20,32,.78));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56,189,248,.28);
+      border-radius: 20px;
+      box-shadow: 0 20px 54px rgba(0,0,0,.44), inset 0 1px 0 rgba(255,255,255,.08);
+      transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s;
+    }
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(253,230,138,.62);
+      box-shadow: 0 26px 64px rgba(0,0,0,.55), 0 0 32px rgba(56,189,248,.18);
+    }
+
+    /* DYNAMIC ANIMATED SVG ICONS */
+    .svg-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(56,189,248,.18), rgba(251,191,36,.18));
+      border: 1px solid rgba(56,189,248,.42);
+      box-shadow: 0 0 20px rgba(56,189,248,.18);
+      animation: badgeFloat 3.4s ease-in-out infinite;
+    }
+    .svg-badge svg { width: 22px; height: 22px; }
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 6px rgba(56,189,248,.25)); }
+      50% { transform: translateY(-3px) scale(1.05); filter: drop-shadow(0 4px 12px rgba(251,191,36,.35)); }
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border: 1px solid rgba(56,189,248,.42); border-radius: 999px;
+      background: rgba(16,20,32,.66); backdrop-filter: blur(12px); color: var(--gold-light);
+      font-family: var(--display); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald); content: "";
+      animation: livePulse 1.8s ease-in-out infinite;
+    }
+    @keyframes livePulse { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.2); } }
+
+    /* NAVBAR */
+    .navbar-catrin {
+      background: rgba(7,9,15,.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(56,189,248,.22);
+      transition: box-shadow .35s ease, background-color .35s ease;
+    }
+    .navbar-catrin.is-scrolled { background: rgba(7,9,15,.94); box-shadow: 0 12px 34px rgba(0,0,0,.55); }
+    .navbar-catrin .navbar-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .navbar-catrin .navbar-brand img { width: 46px; height: 46px; object-fit: cover; border-radius: 12px; border: 1.5px solid rgba(251,191,36,.6); }
+    .brand-name { font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.1; }
+    .brand-name span { display: block; font-family: var(--sans); font-weight: 600; font-size: 10px; letter-spacing: .24em; color: var(--cyan); }
+    .navbar-catrin .nav-link { color: #e2e8f0; font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-left: .9rem; }
+    .navbar-catrin .nav-link:hover, .navbar-catrin .nav-link.active { color: var(--cyan); }
+    .navbar-catrin .dropdown-menu { background: rgba(16,20,32,.95); backdrop-filter: blur(14px); border: 1px solid var(--line); }
+    .navbar-catrin .dropdown-item { color: #f8fafc; font-size: 12px; }
+    .navbar-catrin .dropdown-item:hover { background: rgba(56,189,248,.16); color: var(--gold-light); }
+
+    /* HERO */
+    #hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: 90vh; display: flex; align-items: center; text-align: center;
+      padding: 4.5rem 0;
+    }
+    #hero::before {
+      position: absolute; z-index: -2; inset: 0; content: "";
+      background: url("barbershop-interior.png") center 53% / cover no-repeat;
+      opacity: .42;
+    }
+    #hero::after {
+      position: absolute; z-index: -1; inset: 0; content: "";
+      background:
+        linear-gradient(180deg, rgba(7,9,15,.65) 0%, rgba(7,9,15,.72) 50%, rgba(7,9,15,.97) 100%),
+        radial-gradient(circle at 25% 25%, rgba(56,189,248,.18), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(251,191,36,.16), transparent 45%);
+    }
+    #hero h1 { font-size: clamp(46px, 8.5vw, 98px); line-height: 1; margin: 1.2rem 0 1rem; }
+    #hero .lead { max-width: 580px; margin: 0 auto; color: #dbe2ee; font-size: 16px; line-height: 1.75; }
+
+    /* BUTTONS */
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 45%, #fb7185 100%);
+      color: #07090f !important;
+      border: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      min-height: 50px; padding: .75rem 1.8rem; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(245,158,11,.28);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(251,113,133,.34); color: #07090f !important; }
+    .btn-ghost {
+      background: rgba(21,25,37,.62);
+      backdrop-filter: blur(12px);
+      color: #f8fafc !important;
+      border: 1px solid rgba(56,189,248,.42);
+      font-family: var(--display);
+      font-weight: 600;
+      min-height: 50px; padding: .75rem 1.5rem; font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+      border-radius: 14px;
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold-light); background: rgba(56,189,248,.16); transform: translateY(-2px); }
+
+    /* PHONE ACCESS BAR */
+    .phone-auth-card {
+      max-width: 560px;
+      margin: 2rem auto 0;
+      padding: 1.25rem;
+      text-align: left;
+    }
+    .catrin-input, .form-card input, .form-card select {
+      width: 100%; min-height: 50px; padding: 0 15px; color: #f8fafc !important;
+      border: 1px solid rgba(56,189,248,.34); border-radius: 14px; outline: none;
+      background-color: rgba(11,15,25,.82) !important;
+      transition: border-color .18s, box-shadow .18s;
+    }
+    .catrin-input:focus, .form-card input:focus, .form-card select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56,189,248,.18);
+    }
+
+    /* SECTIONS & CARDS */
+    .intro h5 { color: var(--cyan); font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; }
+    .intro h2 { font-size: clamp(32px, 5vw, 50px); margin-bottom: .4rem; }
+    .intro p { color: var(--muted); max-width: 620px; margin: .8rem auto 0; font-size: 14px; line-height: 1.75; }
+    #services, #reservar, #equipo, #trabajos, #opiniones { padding: 5rem 0; }
+
+    .service-art { width: 100%; height: 190px; object-fit: cover; border-bottom: 1px solid rgba(56,189,248,.22); }
+    .price-pill {
+      display: inline-block; padding: 4px 12px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(251,191,36,.22), rgba(56,189,248,.2));
+      border: 1px solid rgba(253,230,138,.45);
+      color: var(--gold-light); font-family: var(--display); font-weight: 700; font-size: 18px;
+    }
+    .link-more {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--cyan);
+      font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer;
+    }
+    .link-more:hover { color: var(--gold-light); }
+
+    /* SLOTS & PROGRESS */
+    .form-card { padding: clamp(22px, 4vw, 38px); }
+    .form-card.flash { animation: form-flash 1s ease 2; }
+    @keyframes form-flash {
+      50% { border-color: #38bdf8; box-shadow: 0 0 0 4px rgba(56,189,248,.28), 0 0 42px rgba(251,191,36,.35); }
+    }
+    .slots { display: flex; flex-wrap: wrap; gap: 8px; }
+    .slot {
+      min-width: 74px; min-height: 42px; border: 1px solid rgba(56,189,248,.35); border-radius: 12px;
+      background: rgba(16,20,32,.75); color: #f8fafc; cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 13px;
+      transition: transform .18s, border-color .18s, background .18s;
+    }
+    .slot:hover, .slot[aria-pressed="true"] {
+      border-color: var(--gold-bright);
+      background: linear-gradient(135deg, #fbbf24, #38bdf8);
+      color: #07090f;
+      transform: translateY(-2px);
+    }
+    .slot:disabled { cursor: not-allowed; opacity: .35; text-decoration: line-through; }
+    .progress-steps { --progress: 0%; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; margin: 0 0 26px; padding: 0; list-style: none; }
+    .progress-steps::before, .progress-steps::after { position: absolute; top: 12px; left: 12.5%; height: 2px; content: ""; }
+    .progress-steps::before { right: 12.5%; background: rgba(255,255,255,.12); }
+    .progress-steps::after { width: var(--progress); max-width: 75%; background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--gold-light)); transition: width .35s ease; }
+    .progress-step { position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; color: var(--muted); font-size: 10px; font-family: var(--display); text-align: center; }
+    .progress-step::before { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid rgba(56,189,248,.35); border-radius: 50%; background: #0f1420; color: var(--muted); content: attr(data-number); font-size: 10px; }
+    .progress-step[aria-current="step"], .progress-step.is-complete { color: var(--cyan); }
+    .progress-step[aria-current="step"]::before, .progress-step.is-complete::before { border-color: var(--emerald); background: rgba(52,211,153,.2); color: var(--emerald); }
+
+    .summary-card { padding: 2rem; }
+    .summary-mark { width: 76px; height: 76px; object-fit: cover; border-radius: 18px; border: 1.5px solid rgba(251,191,36,.6); margin-bottom: 1rem; }
+    .detail { display: flex; justify-content: space-between; gap: 16px; margin: 12px 0; font-size: 13px; }
+    .detail span:first-child { color: var(--muted); }
+    .rule { height: 1px; margin: 20px 0; background: linear-gradient(90deg, rgba(56,189,248,.4), rgba(251,191,36,.4), transparent); }
+
+    /* GALLERY */
+    .gallery-item { position: relative; overflow: hidden; border-radius: 18px; border: 1px solid rgba(56,189,248,.28); cursor: pointer; margin-bottom: 1.5rem; transition: transform .3s, border-color .3s; }
+    .gallery-item:hover { transform: translateY(-6px); border-color: var(--gold-light); }
+    .gallery-item img { display: block; width: 100%; height: 300px; object-fit: cover; transition: transform .6s; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item .overlay { position: absolute; inset: auto 0 0 0; padding: 2rem 1.2rem 1rem; background: linear-gradient(0deg, rgba(7,9,15,.94), transparent); font-family: var(--display); font-size: 19px; font-weight: 700; color: var(--gold-light); }
+    .modal-content { background: #101420; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .modal-content img { width: 100%; max-height: 76vh; object-fit: cover; }
+
+    dialog { width: min(450px, calc(100% - 32px)); padding: 0; border: 1px solid rgba(56,189,248,.45); border-radius: 20px; background: #101420; color: #f8fafc; }
+    dialog::backdrop { background: rgba(0,0,0,.75); backdrop-filter: blur(6px); }
+    .dialog-content { padding: 28px; }
+    .request-text { width: 100%; min-height: 150px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: #07090f; color: #e2e8f0; font-family: inherit; font-size: 12px; line-height: 1.7; }
+
+    /* CHAT */
+    .chat-dock { position: fixed; z-index: 1050; right: 20px; bottom: 20px; display: grid; justify-items: end; gap: 12px; }
+    .chat-panel {
+      display: grid; grid-template-rows: auto minmax(130px, 1fr) auto auto;
+      width: min(370px, calc(100vw - 32px)); max-height: min(530px, calc(100vh - 105px));
+      overflow: hidden; border: 1px solid rgba(56,189,248,.42); border-radius: 20px;
+      background: rgba(16,20,32,.92); backdrop-filter: blur(20px);
+      box-shadow: 0 22px 70px rgba(0,0,0,.68);
+    }
+    .chat-panel[hidden] { display: none; }
+    .chat-head { display: flex; align-items: center; gap: 11px; padding: 14px; border-bottom: 1px solid rgba(56,189,248,.22); }
+    .chat-messages { display: flex; flex-direction: column; gap: 10px; min-height: 160px; overflow-y: auto; padding: 14px; }
+    .chat-message { max-width: 88%; padding: 10px 12px; border: 1px solid rgba(129,140,248,.28); border-radius: 14px 14px 14px 4px; background: rgba(30,36,54,.85); color: #f8fafc; font-size: 12.5px; line-height: 1.55; white-space: pre-line; }
+    .chat-message.is-user { align-self: flex-end; border-color: rgba(56,189,248,.45); border-radius: 14px 14px 4px 14px; background: rgba(56,189,248,.16); }
+    .chat-service-option { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 8px 10px; border: 1px solid rgba(56,189,248,.32); border-radius: 10px; background: rgba(16,20,32,.88); color: #f8fafc; font-size: 12px; }
+    .chat-quick-actions { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 13px 12px; }
+    .chat-quick-actions button { padding: 6px 11px; border: 1px solid rgba(56,189,248,.35); border-radius: 20px; background: rgba(21,25,37,.7); color: var(--gold-light); font-size: 11px; }
+    .chat-form { display: grid; grid-template-columns: minmax(0,1fr) 44px; gap: 8px; padding: 11px; border-top: 1px solid rgba(56,189,248,.2); }
+    .chat-form input { min-height: 44px; border: 1px solid rgba(56,189,248,.32); border-radius: 12px; background: #07090f; color: #f8fafc; padding: 0 12px; font-size: 12px; }
+    .chat-send { display: grid; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 12px; background: linear-gradient(135deg, #fbbf24, #fb7185); color: #07090f; }
+    .chat-toggle {
+      width: 60px; height: 68px; border: 0; background: transparent; cursor: pointer;
+      filter: drop-shadow(0 8px 18px rgba(56,189,248,.38));
+      animation: badgeFloat 3s ease-in-out infinite;
+    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.8,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body id="home" data-bs-spy="scroll" data-bs-target=".navbar">
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-catrin sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="#home" aria-label="Catrin Men's Barbershop, inicio">
+          <img src="logo.png" alt="Emblema de Catrin Men's Barbershop">
+          <span class="brand-name">Catrin Men's<span>Barbershop</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+          aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Alternar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+          <div class="navbar-nav ms-auto align-items-lg-center">
+            <a class="nav-link active" aria-current="page" href="#home">Inicio</a>
+            <a class="nav-link" href="#services">Servicios</a>
+            <a class="nav-link" href="#reservar">Reservar</a>
+            <div class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#equipo" id="equipoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Equipo</a>
+              <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="equipoDropdown">
+                <li><a class="dropdown-item" href="#perfil-catrin">Catrin</a></li>
+                <li><a class="dropdown-item" href="#perfil-marco">Marco</a></li>
+                <li><a class="dropdown-item" href="#perfil-javi">Javi</a></li>
+                <li><a class="dropdown-item" href="#perfil-diego">Diego</a></li>
+                <li><a class="dropdown-item" href="#perfil-rafa">Rafa</a></li>
+                <li><a class="dropdown-item" href="#perfil-leo">Leo</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#equipo">Todo el equipo</a></li>
+              </ul>
+            </div>
+            <a class="nav-link" href="#trabajos">Trabajos</a>
+            <a class="nav-link" href="#opiniones">Opiniones</a>
+            <span id="nav-phone-pill" class="badge rounded-pill text-bg-dark border border-info-subtle ms-lg-3 px-3 py-2 d-none"></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" aria-label="Bienvenida">
+      <div class="container">
+        <span class="eyebrow">Tradición · Estilo · Precisión</span>
+        <h1 class="gradient-text">Tu estilo merece<br>su momento.</h1>
+        <p class="lead">Cortes clásicos, estilo moderno y atención personalizada. Entra solo con tu número de teléfono, elige barbero y reserva tu silla en segundos.</p>
+
+        <!-- Phone-Only Quick Login / Register Card -->
+        <article class="glass-card phone-auth-card" aria-label="Acceso rápido con teléfono">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <span class="svg-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <defs>
+                    <linearGradient id="phoneGrad" x1="3" y1="3" x2="21" y2="21">
+                      <stop offset="0" stop-color="#38bdf8"/>
+                      <stop offset=".5" stop-color="#818cf8"/>
+                      <stop offset="1" stop-color="#fbbf24"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1L6.6 10.8Z" fill="url(#phoneGrad)"/>
+                  <path d="M16 3.5 17 5.5 19 6.5 17 7.5 16 9.5 15 7.5 13 6.5 15 5.5Z" fill="#34d399"/>
+                </svg>
+              </span>
+              <div>
+                <h2 class="h6 mb-0 text-uppercase text-info">Acceso rápido con celular</h2>
+                <small class="text-secondary">Regístrate o entra solo con tu teléfono</small>
+              </div>
+            </div>
+            <span id="auth-status-badge" class="badge rounded-pill text-bg-secondary">Sin sesión</span>
+          </div>
+          <form id="phone-login-form" class="row g-2 align-items-center">
+            <div class="col-sm-7">
+              <label class="visually-hidden" for="quick-phone">Número telefónico</label>
+              <input id="quick-phone" type="tel" class="form-control catrin-input" placeholder="+52 55 1234 5678" minlength="7" maxlength="25" required>
+            </div>
+            <div class="col-sm-5">
+              <button type="submit" class="btn btn-gold w-100">Entrar / Registrarme</button>
+            </div>
+          </form>
+        </article>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+          <a href="#reservar" class="btn btn-ghost" id="hero-book"><i class="bi bi-calendar-check me-2"></i>Reservar cita</a>
+          <a href="#equipo" class="btn btn-ghost"><i class="bi bi-people me-2"></i>Equipo</a>
+          <a href="https://www.instagram.com/catrin_mens_barbershop/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="bi bi-instagram me-2"></i>Instagram</a>
+        </div>
+        <p class="mt-4 small text-secondary">
+          <i class="bi bi-clock text-info me-1"></i> <time>Lun – Sáb · 10:00 – 20:00</time>
+          &nbsp;·&nbsp; <a class="text-warning text-decoration-none" href="https://www.instagram.com/catrin_mens_barbershop/" target="_blank" rel="noopener noreferrer">@catrin_mens_barbershop</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container text-center">
+        <header class="intro">
+          <h5>Servicios</h5>
+          <h2 class="gradient-text">Descubre tu estilo insignia</h2>
+          <p>En Catrin Men's Barbershop cada corte combina precisión, estilo y expresión personal.</p>
+        </header>
+        <div class="row justify-content-center g-4 mt-2">
+          <div class="col-lg-3 col-md-6 reveal">
+            <article class="glass-card h-100 overflow-hidden text-start d-flex flex-column">
+              <img class="service-art" src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?q=80&w=800&auto=format&fit=crop" alt="Corte degradado a máquina" loading="lazy">
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="h4 mb-0">Corte clásico</h3>
+                  <span class="price-pill">$25</span>
+                </div>
+                <small class="text-info mb-2">45 min · Estilo limpio</small>
+                <p class="small text-light-emphasis flex-grow-1">Cortes expertos que mezclan elegancia atemporal con precisión moderna.</p>
+                <button class="link-more mt-2" type="button" data-service="Corte clásico"><span>Reservar</span><i class="bi bi-arrow-right"></i></button>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal">
+            <article class="glass-card h-100 overflow-hidden text-start d-flex flex-column">
+              <img class="service-art" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=800&auto=format&fit=crop" alt="Afeitado de barba con navaja" loading="lazy">
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="h4 mb-0">Corte + barba</h3>
+                  <span class="price-pill">$40</span>
+                </div>
+                <small class="text-info mb-2">60 min · Servicio completo</small>
+                <p class="small text-light-emphasis flex-grow-1">Tu corte estándar elevado a otro nivel: barba, perfilado y detalle impecable.</p>
+                <button class="link-more mt-2" type="button" data-service="Corte + barba"><span>Reservar</span><i class="bi bi-arrow-right"></i></button>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal">
+            <article class="glass-card h-100 overflow-hidden text-start d-flex flex-column">
+              <img class="service-art" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=800&auto=format&fit=crop" alt="Perfilado de barba con navaja" loading="lazy">
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="h4 mb-0">Arreglo de barba</h3>
+                  <span class="price-pill">$20</span>
+                </div>
+                <small class="text-info mb-2">30 min · Perfilado</small>
+                <p class="small text-light-emphasis flex-grow-1">Perfilado preciso de barba, patillas y contornos para distinguir tu look.</p>
+                <button class="link-more mt-2" type="button" data-service="Arreglo de barba"><span>Reservar</span><i class="bi bi-arrow-right"></i></button>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal">
+            <article class="glass-card h-100 overflow-hidden text-start d-flex flex-column">
+              <img class="service-art" src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?q=80&w=800&auto=format&fit=crop" alt="Sillón clásico de barbería" loading="lazy">
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="h4 mb-0">Corte infantil</h3>
+                  <span class="price-pill">$20</span>
+                </div>
+                <small class="text-info mb-2">45 min · Para pequeños</small>
+                <p class="small text-light-emphasis flex-grow-1">Paciencia y estilo para los más pequeños. Un primer corte para recordar.</p>
+                <button class="link-more mt-2" type="button" data-service="Corte infantil"><span>Reservar</span><i class="bi bi-arrow-right"></i></button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="reservar">
+      <div class="container">
+        <header class="intro text-center">
+          <h5>Reserva instantánea</h5>
+          <h2 class="gradient-text">Agenda tu cita</h2>
+          <p>Ingresa tu teléfono, elige servicio, fecha y horario. Tu reserva se guarda en el servidor JSON al instante.</p>
+        </header>
+        <div class="row g-4 mt-2 align-items-start">
+          <div class="col-lg-7 reveal">
+            <form class="glass-card form-card" id="booking-form">
+              <ol class="progress-steps" aria-label="Progreso de tu reserva">
+                <li class="progress-step" data-progress="service" data-number="1">Servicio</li>
+                <li class="progress-step" data-progress="date" data-number="2">Fecha</li>
+                <li class="progress-step" data-progress="time" data-number="3">Horario</li>
+                <li class="progress-step" data-progress="details" data-number="4">Teléfono</li>
+              </ol>
+              <p class="visually-hidden" id="progress-live" role="status" aria-live="polite"></p>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small text-info" for="phone">Número de teléfono *</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+52 55 1234 5678" minlength="7" maxlength="25" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-secondary" for="name">Tu nombre (opcional)</label>
+                  <input id="name" name="name" autocomplete="name" placeholder="¿Cómo te llamas?" maxlength="70">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-secondary" for="service">Servicio</label>
+                  <select id="service" name="service" required>
+                    <option value="" disabled selected>Elige un servicio</option>
+                    <option value="Corte clásico" data-price="25">Corte clásico · $25</option>
+                    <option value="Corte + barba" data-price="40">Corte + barba · $40</option>
+                    <option value="Arreglo de barba" data-price="20">Arreglo de barba · $20</option>
+                    <option value="Corte infantil" data-price="20">Corte infantil · $20</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-secondary" for="barber">Barbero</label>
+                  <select id="barber" name="barber">
+                    <option value="Sin preferencia">Sin preferencia</option>
+                    <option value="Catrin">Catrin</option>
+                    <option value="Marco">Marco</option>
+                    <option value="Javi">Javi</option>
+                    <option value="Diego">Diego</option>
+                    <option value="Rafa">Rafa</option>
+                    <option value="Leo">Leo</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-secondary" for="date">Fecha</label>
+                  <input id="date" name="date" type="date" required>
+                </div>
+                <div class="col-md-6">
+                  <span class="form-label small text-secondary d-block">Horario</span>
+                  <div class="slots mt-1" id="slots" role="group" aria-label="Horarios disponibles"></div>
+                  <p class="small text-secondary mt-2 mb-0" id="slot-hint">Selecciona una fecha para ver los horarios.</p>
+                </div>
+              </div>
+              <button class="btn btn-gold w-100 mt-4" type="submit">Confirmar solicitud de cita</button>
+              <p class="small text-secondary mt-3 mb-0">También puedes confirmar disponibilidad con la barbería por Instagram.</p>
+            </form>
+          </div>
+          <div class="col-lg-5 reveal">
+            <aside class="glass-card summary-card" aria-label="Resumen del servicio">
+              <img class="summary-mark" src="logo.png" alt="Emblema Catrin Men's Barbershop">
+              <h2 class="h3 gradient-text">Un buen corte lo cambia todo.</h2>
+              <p class="small text-secondary">Atención a detalle, ambiente moderno y el estilo que va contigo.</p>
+              <div class="rule"></div>
+              <div class="detail"><span>Teléfono</span><strong id="summary-phone">Por ingresar</strong></div>
+              <div class="detail"><span>Servicio</span><strong id="summary-service">Por elegir</strong></div>
+              <div class="detail"><span>Duración aprox.</span><strong id="summary-duration">—</strong></div>
+              <div class="detail"><span>Precio</span><strong class="text-warning fs-5" id="summary-price">—</strong></div>
+              <div class="detail"><span>Fecha</span><strong id="summary-date">Por elegir</strong></div>
+              <div class="detail"><span>Horario</span><strong id="summary-time">Por elegir</strong></div>
+              <div class="rule"></div>
+              <p class="small text-secondary mb-0">Los precios son orientativos. Recibirás tu folio de reserva al instante.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo">
+      <div class="container text-center">
+        <header class="intro">
+          <h5>El equipo</h5>
+          <h2 class="gradient-text">Nuestros barberos</h2>
+          <p>Seis manos expertas, un mismo estándar. Elige a tu barbero favorito.</p>
+          <button class="btn btn-ghost mt-3" type="button" data-bs-toggle="collapse" data-bs-target="#equipo-grid" aria-expanded="false" aria-controls="equipo-grid"><i class="bi bi-people me-2"></i>Ver al equipo</button>
+        </header>
+        <div class="row justify-content-center g-4 mt-4 collapse" id="equipo-grid">
+          <div class="col-lg-4 col-md-6"><article class="glass-card overflow-hidden text-start h-100"><img class="service-art" style="height:230px" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600&auto=format&fit=crop" alt="Catrin" loading="lazy"><div class="p-4"><h3 id="perfil-catrin" class="h4">Catrin</h3><small class="text-info">Fundador · Navaja clásica</small><p class="small text-light-emphasis mt-2">El alma de la casa. Afeitado a navaja y cortes clásicos con más de 12 años de oficio.</p><button class="link-more" type="button" data-barber="Catrin"><span>Reservar con Catrin</span><i class="bi bi-arrow-right"></i></button></div></article></div>
+          <div class="col-lg-4 col-md-6"><article class="glass-card overflow-hidden text-start h-100"><img class="service-art" style="height:230px" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop" alt="Marco" loading="lazy"><div class="p-4"><h3 id="perfil-marco" class="h4">Marco</h3><small class="text-info">Degradados · Fades precisos</small><p class="small text-light-emphasis mt-2">Transiciones limpias y contornos marcados. Si buscas un fade impecable, es tu hombre.</p><button class="link-more" type="button" data-barber="Marco"><span>Reservar con Marco</span><i class="bi bi-arrow-right"></i></button></div></article></div>
+          <div class="col-lg-4 col-md-6"><article class="glass-card overflow-hidden text-start h-100"><img class="service-art" style="height:230px" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop" alt="Javi" loading="lazy"><div class="p-4"><h3 id="perfil-javi" class="h4">Javi</h3><small class="text-info">Barba · Perfilado y detalle</small><p class="small text-light-emphasis mt-2">Arquitecto de barbas: perfilado, simetría y acabado a navaja para un look definido.</p><button class="link-more" type="button" data-barber="Javi"><span>Reservar con Javi</span><i class="bi bi-arrow-right"></i></button></div></article></div>
+          <div class="col-lg-4 col-md-6"><article class="glass-card overflow-hidden text-start h-100"><img class="service-art" style="height:230px" src="https://images.unsplash.com/photo-1521119989659-a83eee488004?q=80&w=600&auto=format&fit=crop" alt="Diego" loading="lazy"><div class="p-4"><h3 id="perfil-diego" class="h4">Diego</h3><small class="text-info">Estilo · Textura y tijera</small><p class="small text-light-emphasis mt-2">Textura, movimiento y acabados modernos. Ideal si quieres renovar tu estilo.</p><button class="link-more" type="button" data-barber="Diego"><span>Reservar con Diego</span><i class="bi bi-arrow-right"></i></button></div></article></div>
+          <div class="col-lg-4 col-md-6"><article class="glass-card overflow-hidden text-start h-100"><img class="service-art" style="height:230px" src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=600&auto=format&fit=crop" alt="Rafa" loading="lazy"><div class="p-4"><h3 id="perfil-rafa" class="h4">Rafa</h3><small class="text-info">Infantil · Paciencia y estilo</small><p class="small text-light-emphasis mt-2">El favorito de los pequeños: trato amable, paciencia y cortes que les encantan.</p><button class="link-more" type="button" data-barber="Rafa"><span>Reservar con Rafa</span><i class="bi bi-arrow-right"></i></button></div></article></div>
+          <div class="col-lg-4 col-md-6"><article class="glass-card overflow-hidden text-start h-100"><img class="service-art" style="height:230px" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=600&auto=format&fit=crop" alt="Leo" loading="lazy"><div class="p-4"><h3 id="perfil-leo" class="h4">Leo</h3><small class="text-info">Maestro · Corte clásico</small><p class="small text-light-emphasis mt-2">Décadas de experiencia en el corte tradicional. Precisión de la vieja escuela.</p><button class="link-more" type="button" data-barber="Leo"><span>Reservar con Leo</span><i class="bi bi-arrow-right"></i></button></div></article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="trabajos">
+      <div class="container">
+        <header class="intro text-center">
+          <h5>Nuestro trabajo</h5>
+          <h2 class="gradient-text">Trabajos recientes</h2>
+          <p>Echa un vistazo a los estilos que salen de nuestra silla. Toca una imagen para ampliarla.</p>
+        </header>
+        <div class="row mt-3">
+          <div class="col-lg-4 col-md-6 reveal">
+            <figure class="gallery-item" data-bs-target="#popup1" data-bs-toggle="modal">
+              <img alt="Interior de la barbería" src="barbershop-interior.png">
+              <figcaption class="overlay">‘La Casa’ — Nuestro espacio</figcaption>
+            </figure>
+          </div>
+          <div class="col-lg-4 col-md-6 reveal">
+            <figure class="gallery-item" data-bs-target="#popup2" data-bs-toggle="modal">
+              <img alt="Corte con tijera y textura" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1200&auto=format&fit=crop" loading="lazy">
+              <figcaption class="overlay">‘Textura Arriba’</figcaption>
+            </figure>
+          </div>
+          <div class="col-lg-4 col-md-6 reveal">
+            <figure class="gallery-item" data-bs-target="#popup3" data-bs-toggle="modal">
+              <img alt="Herramientas de barbero" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1200&auto=format&fit=crop" loading="lazy">
+              <figcaption class="overlay">‘El Oficio’</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade" id="popup1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><img alt="Interior de la barbería" src="barbershop-interior.png"></div></div>
+      </div>
+      <div class="modal fade" id="popup2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><img alt="Corte con tijera y textura" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1200&auto=format&fit=crop"></div></div>
+      </div>
+      <div class="modal fade" id="popup3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><img alt="Herramientas de barbero" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1200&auto=format&fit=crop"></div></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="opiniones">
+      <div class="container">
+        <header class="intro text-center">
+          <h5>Opiniones</h5>
+          <h2 class="gradient-text">Lo que dicen los clientes</h2>
+          <p>Compruébalo tú mismo: esto es lo que opinan quienes ya pasaron por nuestra silla.</p>
+        </header>
+        <div class="row g-4 mt-2">
+          <div class="col-lg-4 col-md-6 reveal"><article class="glass-card p-4 h-100"><div class="d-flex justify-content-between align-items-start"><div><h3 class="h5 mb-0">Daniel G.</h3><small class="text-secondary">Nov 2023</small></div><span class="text-warning">★★★★★</span></div><p class="mt-3 fst-italic text-light-emphasis mb-0">“De las mejores barberías de la zona. El corte clásico me quedó impecable.”</p></article></div>
+          <div class="col-lg-4 col-md-6 reveal"><article class="glass-card p-4 h-100"><div class="d-flex justify-content-between align-items-start"><div><h3 class="h5 mb-0">Esteban B.</h3><small class="text-secondary">Oct 2023</small></div><span class="text-warning">★★★★★</span></div><p class="mt-3 fst-italic text-light-emphasis mb-0">“Lugar confiable para cortarse el pelo. Catrin nunca me falla.”</p></article></div>
+          <div class="col-lg-4 col-md-6 reveal"><article class="glass-card p-4 h-100"><div class="d-flex justify-content-between align-items-start"><div><h3 class="h5 mb-0">Marcos A.</h3><small class="text-secondary">Abr 2023</small></div><span class="text-warning">★★★★★</span></div><p class="mt-3 fst-italic text-light-emphasis mb-0">“Siempre salgo fresco. ¡Aquí traigo también a mis hijos!”</p></article></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-top border-info-subtle py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h3 class="h5 text-warning mb-3">Política</h3>
+          <p class="small text-secondary">*Quien no avise ni se presente pagará el monto total del servicio perdido. Cancela al menos 3 horas antes.*</p>
+        </div>
+        <div class="col-lg-4">
+          <h3 class="h5 text-info mb-3">Horario</h3>
+          <p class="small text-light mb-1">Lunes – Sábado · 10:00 AM – 8:00 PM</p>
+          <p class="small text-secondary mb-0">Domingo · Cerrado</p>
+        </div>
+        <div class="col-lg-4">
+          <h3 class="h5 text-warning mb-3">Contacto</h3>
+          <p class="small mb-1"><i class="bi bi-instagram text-info me-2"></i><a href="https://www.instagram.com/catrin_mens_barbershop/" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-light">@catrin_mens_barbershop</a></p>
+          <p class="small text-secondary mb-0">© <span id="year"></span> Catrin Men's Barbershop</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CHAT -->
+  <div class="chat-dock">
+    <section class="chat-panel" id="daniel-chat" role="region" aria-label="Chat de servicios con Daniel" hidden>
+      <header class="chat-head">
+        <span class="svg-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><defs><linearGradient id="cHeadGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="url(#cHeadGrad)" opacity=".2"/><text x="12" y="16" text-anchor="middle" fill="#fde68a" font-weight="700" font-size="12">D</text></svg>
+        </span>
+        <span class="flex-grow-1">
+          <strong class="d-block">Daniel</strong>
+          <small class="text-info">Asistente virtual de Catrin</small>
+        </span>
+        <button class="btn btn-sm btn-outline-light rounded-circle" id="chat-close" type="button" aria-label="Cerrar chat">×</button>
+      </header>
+      <div class="chat-messages" id="chat-messages" role="log" aria-label="Conversación con Daniel" aria-live="polite">
+        <div class="chat-message">¡Hola! Soy Daniel, el asistente virtual de Catrin. Puedo ayudarte con servicios, precios y cómo pedir tu cita solo con tu celular.</div>
+      </div>
+      <div class="chat-quick-actions" aria-label="Preguntas rápidas">
+        <button type="button" data-chat-prompt="Muéstrame los servicios">Ver servicios</button>
+        <button type="button" data-chat-prompt="Quiero agendar una cita">Agendar cita</button>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <label class="visually-hidden" for="chat-input">Escribe tu pregunta para Daniel</label>
+        <input id="chat-input" name="message" placeholder="Escribe tu pregunta..." maxlength="300" autocomplete="off" required>
+        <button class="chat-send" type="submit" aria-label="Enviar mensaje"><i class="bi bi-send"></i></button>
+      </form>
+    </section>
+    <button class="chat-toggle" id="chat-toggle" type="button" aria-label="Chatea con Daniel" aria-expanded="false" aria-controls="daniel-chat">
+      <svg viewBox="0 0 64 76" aria-hidden="true">
+        <defs>
+          <linearGradient id="clipBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fde68a"/>
+            <stop offset=".5" stop-color="#38bdf8"/>
+            <stop offset="1" stop-color="#fb7185"/>
+          </linearGradient>
+          <linearGradient id="clipBlade" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fffbeb"/>
+            <stop offset="1" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+        <rect x="17" y="4" width="30" height="9" rx="2" fill="url(#clipBlade)" stroke="#0f172a" stroke-width="1.5"/>
+        <g fill="#fde68a" stroke="#0f172a" stroke-width="1">
+          <rect x="17" y="13" width="3" height="6"/><rect x="21" y="13" width="3" height="6"/><rect x="25" y="13" width="3" height="6"/><rect x="29.5" y="13" width="3" height="6"/><rect x="33.5" y="13" width="3" height="6"/><rect x="37.5" y="13" width="3" height="6"/><rect x="41.5" y="13" width="3" height="6"/>
+        </g>
+        <rect x="22" y="19" width="20" height="6" fill="#0ea5e9"/>
+        <rect x="20" y="25" width="24" height="44" rx="10" fill="url(#clipBody)" stroke="#0f172a" stroke-width="1.5"/>
+        <rect x="28.5" y="37" width="7" height="13" rx="3.5" fill="#07090f"/>
+        <circle cx="32" cy="41.5" r="2" fill="#34d399"/>
+      </svg>
+    </button>
+  </div>
+
+  <dialog id="confirmation" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <span class="eyebrow mb-3">Cita registrada</span>
+      <h2 id="dialog-title" class="h3 gradient-text mb-2">Solicitud preparada</h2>
+      <p class="small text-secondary">Tu cita quedó guardada en el servidor con tu teléfono. Copia estos detalles si deseas compartirlos por Instagram.</p>
+      <textarea class="request-text mb-3" id="request-text" aria-label="Detalles de la solicitud" readonly></textarea>
+      <div class="d-grid gap-2">
+        <button class="btn btn-ghost" id="copy-request" type="button">Copiar detalles</button>
+        <a class="btn btn-gold text-decoration-none d-flex align-items-center justify-content-center" href="https://www.instagram.com/catrin_mens_barbershop/" target="_blank" rel="noopener noreferrer">Ir a Instagram ↗</a>
+        <button class="btn btn-outline-secondary" id="close-dialog" type="button">Volver</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const PHONE_KEY = "catrin_registered_phone";
+    const quickPhoneForm = document.querySelector("#phone-login-form");
+    const quickPhoneInput = document.querySelector("#quick-phone");
+    const authStatusBadge = document.querySelector("#auth-status-badge");
+    const navPhonePill = document.querySelector("#nav-phone-pill");
+
+    const form = document.querySelector("#booking-form");
+    const phoneInput = document.querySelector("#phone");
+    const service = document.querySelector("#service");
+    const date = document.querySelector("#date");
+    const slots = document.querySelector("#slots");
+    const slotHint = document.querySelector("#slot-hint");
+    const dialog = document.querySelector("#confirmation");
+    const chatPanel = document.querySelector("#daniel-chat");
+    const chatToggle = document.querySelector("#chat-toggle");
+    const chatInput = document.querySelector("#chat-input");
+    const chatMessages = document.querySelector("#chat-messages");
+    const progress = document.querySelector(".progress-steps");
+    const progressLive = document.querySelector("#progress-live");
+    const progressSteps = [...progress.querySelectorAll(".progress-step")];
+    const summaryPhone = document.querySelector("#summary-phone");
+    const summaryService = document.querySelector("#summary-service");
+    const summaryDuration = document.querySelector("#summary-duration");
+    const summaryPrice = document.querySelector("#summary-price");
+    const summaryDate = document.querySelector("#summary-date");
+    const summaryTime = document.querySelector("#summary-time");
+    let selectedTime = "";
+    let validSelectedDate = false;
+
+    function syncRegisteredPhone(rawPhone) {
+      const cleaned = String(rawPhone || "").trim().slice(0, 25);
+      const digits = cleaned.replace(/\D/g, "");
+      if (digits.length >= 7) {
+        localStorage.setItem(PHONE_KEY, cleaned);
+        quickPhoneInput.value = cleaned;
+        phoneInput.value = cleaned;
+        authStatusBadge.textContent = "Conectado";
+        authStatusBadge.className = "badge rounded-pill text-bg-success";
+        navPhonePill.textContent = cleaned;
+        navPhonePill.classList.remove("d-none");
+        summaryPhone.textContent = cleaned;
+      } else {
+        summaryPhone.textContent = cleaned || "Por ingresar";
+      }
+      updateProgress();
+    }
+
+    const storedPhone = localStorage.getItem(PHONE_KEY);
+    if (storedPhone) syncRegisteredPhone(storedPhone);
+
+    quickPhoneForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const digits = quickPhoneInput.value.replace(/\D/g, "");
+      if (digits.length < 7) {
+        quickPhoneInput.setCustomValidity("Ingresa al menos 7 dígitos.");
+        quickPhoneInput.reportValidity();
+        return;
+      }
+      quickPhoneInput.setCustomValidity("");
+      syncRegisteredPhone(quickPhoneInput.value);
+      document.querySelector("#reservar").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    phoneInput.addEventListener("input", () => {
+      phoneInput.setCustomValidity("");
+      syncRegisteredPhone(phoneInput.value);
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    date.min = localToday;
+
+    function getServiceDuration(value) {
+      if (value === "Corte + barba") return "60 min";
+      if (value === "Arreglo de barba") return "30 min";
+      return value ? "45 min" : "—";
+    }
+
+    function updateProgress() {
+      const dateComplete = validSelectedDate && date.value >= localToday;
+      const phoneDigits = phoneInput.value.replace(/\D/g, "");
+      const detailsComplete = phoneDigits.length >= 7;
+      const stepsComplete = [
+        Boolean(service.value),
+        dateComplete,
+        dateComplete && Boolean(selectedTime),
+        detailsComplete
+      ];
+      const next = stepsComplete.indexOf(false);
+      const count = next === -1 ? stepsComplete.length : next;
+      progress.style.setProperty("--progress", `${count * 25}%`);
+      progressSteps.forEach((step, index) => {
+        step.classList.toggle("is-complete", index < count);
+        if (index === next) step.setAttribute("aria-current", "step");
+        else step.removeAttribute("aria-current");
+      });
+      const currentStep = progressSteps[Math.min(count, progressSteps.length - 1)].textContent.trim();
+      progressLive.textContent = count === progressSteps.length
+        ? "Reserva lista para solicitar."
+        : `Paso ${count + 1} de ${progressSteps.length}: ${currentStep}.`;
+    }
+
+    function updateSummaryDate() {
+      summaryDate.textContent = validSelectedDate && date.value
+        ? new Intl.DateTimeFormat("es", { dateStyle: "medium" }).format(new Date(`${date.value}T12:00:00`))
+        : "Por elegir";
+      summaryTime.textContent = selectedTime || "Por elegir";
+    }
+
+    service.addEventListener("change", () => {
+      const option = service.selectedOptions[0];
+      summaryService.textContent = option.value || "Por elegir";
+      summaryPrice.textContent = option.dataset.price ? `$${option.dataset.price}` : "—";
+      summaryDuration.textContent = getServiceDuration(option.value);
+      updateProgress();
+    });
+
+    document.querySelectorAll("[data-service]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        service.value = btn.dataset.service;
+        service.dispatchEvent(new Event("change", { bubbles: true }));
+        document.querySelector("#reservar").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.querySelectorAll("[data-barber]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelector("#barber").value = btn.dataset.barber;
+        document.querySelector("#reservar").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    function appendChatMessage(text, sender = "daniel") {
+      const message = document.createElement("div");
+      message.className = `chat-message${sender === "user" ? " is-user" : ""}`;
+      message.textContent = text;
+      chatMessages.append(message);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function answerChat(rawText) {
+      const t = rawText.toLowerCase();
+      if (t.includes("servicio") || t.includes("precio")) {
+        appendChatMessage("Corte clásico $25 · Corte + barba $40 · Arreglo de barba $20 · Corte infantil $20.");
+      } else if (t.includes("cita") || t.includes("reserv")) {
+        appendChatMessage("Ingresa tu número telefónico, elige servicio, fecha y horario en el formulario para apartar tu silla.");
+      } else {
+        appendChatMessage("Atendemos Lun–Sáb de 10:00 a 20:00. Puedes entrar y reservar solo con tu número de teléfono.");
+      }
+    }
+
+    chatToggle.addEventListener("click", () => {
+      const opening = chatPanel.hidden;
+      chatPanel.hidden = !opening;
+      chatToggle.setAttribute("aria-expanded", String(opening));
+      if (opening) chatInput.focus();
+    });
+    document.querySelector("#chat-close").addEventListener("click", () => {
+      chatPanel.hidden = true;
+      chatToggle.setAttribute("aria-expanded", "false");
+    });
+    document.querySelector("#chat-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      appendChatMessage(text, "user");
+      chatInput.value = "";
+      answerChat(text);
+    });
+    document.querySelectorAll("[data-chat-prompt]").forEach(b => {
+      b.addEventListener("click", () => {
+        appendChatMessage(b.dataset.chatPrompt, "user");
+        answerChat(b.dataset.chatPrompt);
+      });
+    });
+
+    date.addEventListener("change", async () => {
+      selectedTime = "";
+      validSelectedDate = false;
+      slots.replaceChildren();
+      if (!date.value || date.value < localToday) {
+        slotHint.textContent = "Elige una fecha válida de hoy en adelante.";
+        updateSummaryDate();
+        updateProgress();
+        return;
+      }
+      if (new Date(`${date.value}T12:00:00`).getDay() === 0) {
+        slotHint.textContent = "No hay atención los domingos. Elige otro día.";
+        updateSummaryDate();
+        updateProgress();
+        return;
+      }
+      const times = ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"];
+      let booked = new Set();
+      try {
+        const res = await fetch(`/api/bookings?date=${encodeURIComponent(date.value)}`);
+        if (res.ok) {
+          const data = await res.json();
+          booked = new Set((data.bookings || []).map(entry => entry.time));
+        }
+      } catch {
+        booked = new Set();
+      }
+      validSelectedDate = true;
+      updateSummaryDate();
+      updateProgress();
+      slotHint.textContent = booked.size
+        ? "Horarios sincronizados; los ocupados están deshabilitados."
+        : "Elige tu horario disponible.";
+      times.forEach(time => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot";
+        btn.textContent = time;
+        btn.setAttribute("aria-pressed", "false");
+        if (booked.has(time)) {
+          btn.disabled = true;
+          btn.title = "Horario ya reservado";
+        }
+        btn.addEventListener("click", () => {
+          selectedTime = time;
+          slots.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", String(s === btn)));
+          updateSummaryDate();
+          updateProgress();
+        });
+        slots.append(btn);
+      });
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const phone = phoneInput.value.trim();
+      const digits = phone.replace(/\D/g, "");
+      if (digits.length < 7) {
+        phoneInput.setCustomValidity("Ingresa tu teléfono (mínimo 7 dígitos).");
+        phoneInput.reportValidity();
+        return;
+      }
+      if (!validSelectedDate || !selectedTime) {
+        slotHint.textContent = "Selecciona una fecha y horario disponible.";
+        return;
+      }
+      const optionalName = form.elements.name.value.trim();
+      const payload = {
+        name: optionalName || `Cliente ${digits.slice(-4)}`,
+        phone,
+        service: service.value,
+        barber: form.elements.barber.value,
+        date: date.value,
+        time: selectedTime
+      };
+      let folio = "";
+      try {
+        const response = await fetch("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          slotHint.textContent = data.error || "No se pudo guardar la reserva.";
+          return;
+        }
+        folio = data.booking?.id || "";
+      } catch {
+        folio = "";
+      }
+      const details = [
+        `Cita confirmada en Catrin Men's Barbershop:`,
+        `Teléfono: ${payload.phone}`,
+        ...(optionalName ? [`Nombre: ${optionalName}`] : []),
+        `Servicio: ${payload.service}`,
+        `Barbero: ${payload.barber}`,
+        `Fecha: ${payload.date}`,
+        `Hora: ${payload.time}`,
+        ...(folio ? [`Folio: ${folio}`] : [])
+      ].join("\n");
+      document.querySelector("#request-text").value = details;
+      dialog.showModal();
+    });
+
+    document.querySelector("#copy-request").addEventListener("click", async e => {
+      try {
+        await navigator.clipboard.writeText(document.querySelector("#request-text").value);
+        e.currentTarget.textContent = "¡Detalles copiados!";
+      } catch {
+        document.querySelector("#request-text").select();
+      }
+    });
+    document.querySelector("#close-dialog").addEventListener("click", () => dialog.close());
+
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .1 });
+      revealEls.forEach(el => obs.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add("is-visible"));
+    }
+
+    updateProgress();
+  </script>
+</body>
+</html>

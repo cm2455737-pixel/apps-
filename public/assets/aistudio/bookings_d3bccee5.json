@@ -1,0 +1,24 @@
+[
+  {
+    "id": "b-mv2y7vyw-k1jku",
+    "name": "Chris Marquez",
+    "service": "Corte clásico",
+    "barber": "Catrin",
+    "date": "2027-10-11",
+    "time": "15:00",
+    "price": 25,
+    "duration": "45 min",
+    "createdAt": "2026-10-10T22:11:09.848Z"
+  },
+  {
+    "id": "b-mv2zl2wd-wfjf5",
+    "name": "Chris Marquez",
+    "service": "Corte + barba",
+    "barber": "Catrin",
+    "date": "2027-02-10",
+    "time": "12:00",
+    "price": 40,
+    "duration": "60 min",
+    "createdAt": "2026-10-10T22:49:24.973Z"
+  }
+]

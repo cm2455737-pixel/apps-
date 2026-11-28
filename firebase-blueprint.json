@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "A customer barbershop appointment stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the customer who created the booking."
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Customer display name for the appointment (1-70 chars)."
+        },
+        "clientPhone": {
+          "type": "string",
+          "description": "Optional customer phone number for registration and booking confirmation (7-25 chars)."
+        },
+        "serviceName": {
+          "type": "string",
+          "enum": ["Corte clásico", "Corte + barba", "Arreglo de barba", "Corte infantil"],
+          "description": "Selected barbershop service."
+        },
+        "barber": {
+          "type": "string",
+          "enum": ["Catrin", "Marco", "Javi", "Diego", "Rafa", "Leo"],
+          "description": "Assigned barber name."
+        },
+        "anyBarber": {
+          "type": "boolean",
+          "description": "True if the user chose Sin preferencia and the system assigned an available barber."
+        },
+        "date": {
+          "type": "string",
+          "description": "Appointment date in YYYY-MM-DD format."
+        },
+        "time": {
+          "type": "string",
+          "enum": ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"],
+          "description": "Appointment start time slot."
+        },
+        "price": {
+          "type": "integer",
+          "description": "Estimated service price in USD."
+        },
+        "duration": {
+          "type": "string",
+          "description": "Estimated duration label."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "cancelled"],
+          "description": "Current appointment status."
+        },
+        "slotId": {
+          "type": "string",
+          "description": "Deterministic ID of the paired /slots/{slotId} document."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional customer notes (omitted when null/empty)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "clientName",
+        "serviceName",
+        "barber",
+        "anyBarber",
+        "date",
+        "time",
+        "price",
+        "duration",
+        "status",
+        "slotId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BookedSlot": {
+      "title": "BookedSlot",
+      "description": "Non-PII slot lock preventing double-booking across customers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated UID of the customer holding the slot."
+        },
+        "bookingId": {
+          "type": "string",
+          "description": "ID of the paired /bookings/{bookingId} document."
+        },
+        "date": {
+          "type": "string",
+          "description": "Slot date in YYYY-MM-DD format."
+        },
+        "time": {
+          "type": "string",
+          "enum": ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"],
+          "description": "Slot start time."
+        },
+        "barber": {
+          "type": "string",
+          "enum": ["Catrin", "Marco", "Javi", "Diego", "Rafa", "Leo"],
+          "description": "Reserved barber name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "bookingId", "date", "time", "barber", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Private customer appointments owned by userId."
+    },
+    "/slots/{slotId}": {
+      "schema": { "$ref": "#/entities/BookedSlot" },
+      "description": "Non-PII date/time/barber reservation locks for real-time availability."
+    }
+  }
+}
