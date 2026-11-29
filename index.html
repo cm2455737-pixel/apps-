@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catrin Men's Barbershop — Reservas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --catrin-bg: #0f1012;
+      --catrin-card: #17191d;
+      --catrin-gold: #d4af37;
+      --catrin-gold-hover: #e5c352;
+    }
+    body {
+      background-color: var(--catrin-bg);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: #f1f3f5;
+    }
+    h1, h2, h3, .font-display {
+      font-family: "Playfair Display", Georgia, serif;
+    }
+    .card {
+      background-color: var(--catrin-card);
+      border-color: rgba(212, 175, 55, 0.18) !important;
+    }
+    .btn-catrin-gold {
+      background-color: var(--catrin-gold);
+      color: #111;
+      font-weight: 600;
+      border: none;
+    }
+    .btn-catrin-gold:hover {
+      background-color: var(--catrin-gold-hover);
+      color: #111;
+    }
+    .btn-catrin-outline {
+      border: 1px solid var(--catrin-gold);
+      color: var(--catrin-gold);
+      font-weight: 600;
+    }
+    .btn-catrin-outline:hover {
+      background-color: var(--catrin-gold);
+      color: #111;
+    }
+  </style>
+</head>
+<body>
+  <main class="container py-5" style="max-width: 860px;">
+    <header class="text-center mb-5">
+      <p class="text-uppercase small fw-semibold mb-1" style="color: var(--catrin-gold); letter-spacing: 0.14em;">
+        Lunes a Sábado · 10:00 AM – 8:00 PM
+      </p>
+      <h1 class="display-5 fw-bold mb-2">Catrin Men's Barbershop</h1>
+      <p class="text-body-secondary mb-0">
+        Agenda tu cita en segundos. Cancelación o reprogramación sin cargo hasta 3 horas antes.
+      </p>
+    </header>
+
+    <!-- Formulario de reserva -->
+    <section class="card border-0 rounded-3 shadow-sm mb-4">
+      <div class="card-body p-4 p-md-5">
+        <h2 class="h4 fw-bold mb-4">Reservar cita</h2>
+        <form id="booking-form" class="row g-3" novalidate>
+          <div class="col-12 col-md-6">
+            <label for="booking-name" class="form-label">Nombre completo *</label>
+            <input id="booking-name" name="fullName" type="text" class="form-control" placeholder="Ej. Carlos Mendoza" required />
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="booking-phone" class="form-label">Teléfono (WhatsApp) *</label>
+            <input id="booking-phone" name="phone" type="tel" class="form-control" placeholder="+52 638 000 0000" required />
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="booking-service" class="form-label">Servicio *</label>
+            <select id="booking-service" name="serviceId" class="form-select" required>
+              <option value="">Cargando servicios...</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="booking-barber" class="form-label">Barbero</label>
+            <select id="booking-barber" name="barberId" class="form-select">
+              <option value="any">Sin preferencia (asignación automática)</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="booking-date" class="form-label">Fecha *</label>
+            <input id="booking-date" name="date" type="date" class="form-control" required />
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="booking-time" class="form-label">Horario *</label>
+            <select id="booking-time" name="time" class="form-select" disabled required>
+              <option value="">Elige servicio, barbero y fecha</option>
+            </select>
+            <div
+              id="availability-loader"
+              class="d-none align-items-center gap-2 small text-body-secondary mt-2"
+              role="status"
+              aria-live="polite"
+            >
+              <span class="spinner-border spinner-border-sm text-warning" aria-hidden="true"></span>
+              <span>Consultando horarios disponibles...</span>
+            </div>
+          </div>
+
+          <div class="col-12 d-grid d-sm-flex align-items-center gap-3 pt-2">
+            <button type="submit" class="btn btn-catrin-gold px-4 d-inline-flex align-items-center justify-content-center gap-2">
+              <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+              <span class="btn-label">Confirmar cita</span>
+            </button>
+            <p id="booking-status" class="small text-body-secondary mb-0" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <!-- Comprobante -->
+        <div id="appointment-confirmation" class="mt-4 pt-4 border-top" hidden>
+          <h3 class="h5 fw-bold mb-2">Comprobante de cita</h3>
+          <pre id="appointment-summary-text" class="p-3 rounded-3 bg-dark border small mb-3" style="white-space: pre-wrap;"></pre>
+          <div class="d-flex flex-wrap gap-2">
+            <button id="btn-copy-summary" type="button" class="btn btn-catrin-outline btn-sm">
+              Copiar comprobante
+            </button>
+            <a id="btn-send-instagram" href="https://www.instagram.com/catrin_mens_barbershop/" target="_blank" rel="noopener" class="btn btn-catrin-gold btn-sm">
+              Enviar por Instagram DM
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultar citas activas por teléfono + Reprogramar -->
+    <section id="active-lookup-section" class="card border-0 rounded-3 shadow-sm mb-4">
+      <div class="card-body p-4 p-md-5">
+        <h2 class="h4 fw-bold mb-1">Ver mis citas activas</h2>
+        <p class="text-body-secondary small mb-4">
+          Ingresa solo tu número de teléfono para consultar tus próximos turnos, reprogramar o cancelar.
+        </p>
+
+        <form id="active-lookup-form" class="row g-3 align-items-end" novalidate>
+          <div class="col-12 col-sm-8">
+            <label for="lookup-phone" class="form-label">Número de teléfono *</label>
+            <input id="lookup-phone" name="phone" type="tel" class="form-control" placeholder="+52 638 000 0000" required />
+          </div>
+          <div class="col-12 col-sm-4 d-grid">
+            <button type="submit" class="btn btn-catrin-outline">Consultar citas</button>
+          </div>
+          <div class="col-12">
+            <p id="active-lookup-status" class="small text-body-secondary mb-0" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div id="active-appointments-list" class="mt-3"></div>
+
+        <!-- Panel de reprogramación -->
+        <div id="reschedule-panel" class="card border rounded-3 mt-3" hidden>
+          <div class="card-body p-3 p-md-4">
+            <h3 class="h6 fw-bold mb-2">
+              Reprogramar cita <span id="reschedule-folio-badge" class="badge btn-catrin-gold"></span>
+            </h3>
+            <p class="small text-body-secondary mb-3">
+              Disponible cuando faltan al menos 3 horas para tu cita actual y el nuevo turno también cumple las 3 horas.
+            </p>
+
+            <form id="reschedule-form" class="row g-3" novalidate>
+              <input type="hidden" name="folio" />
+              <input type="hidden" name="phone" />
+              <input type="hidden" name="serviceId" />
+              <input type="hidden" name="barberId" />
+
+              <div class="col-12 col-sm-6">
+                <label for="reschedule-date" class="form-label small">Nueva fecha *</label>
+                <input id="reschedule-date" name="newDate" type="date" class="form-control form-control-sm" required />
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <label for="reschedule-time" class="form-label small">Nuevo horario *</label>
+                <select id="reschedule-time" name="newTime" class="form-select form-select-sm" disabled required>
+                  <option value="">Elige una fecha</option>
+                </select>
+              </div>
+
+              <div class="col-12 d-flex flex-wrap align-items-center gap-2">
+                <button type="submit" class="btn btn-catrin-gold btn-sm">Guardar nuevo horario</button>
+                <button id="btn-cancel-reschedule" type="button" class="btn btn-catrin-outline btn-sm">
+                  Cerrar
+                </button>
+                <span id="reschedule-status" class="small text-body-secondary" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cancelar cita -->
+    <section class="card border-0 rounded-3 shadow-sm">
+      <div class="card-body p-4 p-md-5">
+        <h2 class="h4 fw-bold mb-1">Cancelar cita</h2>
+        <p class="text-body-secondary small mb-4">
+          Política de 3 horas: cancelaciones con menos de 3 horas de anticipación aplican cargo / no-show.
+        </p>
+        <form id="cancel-form" class="row g-3" novalidate>
+          <div class="col-12 col-md-5">
+            <label for="cancel-folio" class="form-label">Folio *</label>
+            <input id="cancel-folio" name="folio" type="text" class="form-control" placeholder="CAT-20261130-1234" required />
+          </div>
+          <div class="col-12 col-md-7">
+            <label for="cancel-phone" class="form-label">Teléfono registrado *</label>
+            <input id="cancel-phone" name="phone" type="tel" class="form-control" placeholder="+52 638 000 0000" required />
+          </div>
+          <div class="col-12">
+            <label for="cancel-reason" class="form-label">Motivo (opcional)</label>
+            <input id="cancel-reason" name="reason" type="text" class="form-control" placeholder="Ej. Cambio de horario" />
+          </div>
+          <div class="col-12 d-grid d-sm-flex align-items-center gap-3">
+            <button type="submit" class="btn btn-outline-danger px-4">Cancelar cita</button>
+            <p id="cancel-status" class="small text-body-secondary mb-0" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="text-center mt-4">
+      <a href="./staff.html" class="small" style="color: var(--catrin-gold);">Agenda del día</a>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initCatrinBookingModule } from "./js/catrinBookingModule.js";
+    import { initActiveAppointmentsLookup } from "./js/activeAppointments.js";
+    import { initRescheduleFlow } from "./js/rescheduleAppointment.js";
+    import { bindCancelToActiveLookup } from "./js/cancelSync.js";
+
+    const bookingController = initCatrinBookingModule({
+      apiBase: "/api",
+      timeZone: "America/Hermosillo",
+      instagramHandle: "catrin_mens_barbershop",
+    });
+
+    const activeLookupController = initActiveAppointmentsLookup({
+      apiBase: "/api",
+      timeZone: "America/Hermosillo",
+    });
+
+    initRescheduleFlow({
+      apiBase: "/api",
+      timeZone: "America/Hermosillo",
+      onRescheduled: async () => {
+        await activeLookupController?.refreshActiveAppointments({ silentIfEmpty: true });
+        await bookingController?.refreshAvailability();
+      },
+    });
+
+    bindCancelToActiveLookup({
+      apiBase: "/api",
+      activeLookupController,
+      onAfterCancel: async () => {
+        await bookingController?.refreshAvailability();
+      },
+    });
+  </script>
+</body>
+</html>

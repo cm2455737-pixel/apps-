@@ -1,84 +1,25 @@
-# range-parser
+# Catrin Men's Barbershop — Sistema Completo de Reservas
 
-[![NPM Version][npm-version-image]][npm-url]
-[![NPM Downloads][npm-downloads-image]][npm-url]
-[![Node.js Version][node-image]][node-url]
-[![Build Status][travis-image]][travis-url]
-[![Test Coverage][coveralls-image]][coveralls-url]
+Proyecto completo (PostgreSQL + Node.js/Express + Frontend ES Modules + Bootstrap 5) para **Catrin Men's Barbershop**.
 
-Range header field parser.
+## Características principales
+- **Catálogo de servicios y barberos:** Corte clásico ($25 / 45m), Corte + barba ($40 / 60m), Arreglo de barba ($20 / 30m), Corte infantil ($20 / 45m) y barberos (Catrin, Marco, Javi, Diego, Rafa, Leo).
+- **Disponibilidad inteligente (`GET /api/availability`):** Soporta barbero específico o `"Sin preferencia"` (`barberId=any`).
+- **Creación de citas (`POST /api/appointments`):** Prevención de traslapes a nivel de base de datos (`EXCLUDE USING gist`) y asignación automática con balanceo de carga cuando el cliente elige `"Sin preferencia"`.
+- **Consulta por teléfono (`GET /api/appointments/active`):** Permite ver citas activas próximas ingresando solo el número telefónico.
+- **Regla de 3 horas en cancelación y reprogramación (`PATCH /api/appointments/:folio/cancel` y `PATCH /api/appointments/:folio/reschedule`):** Valida que la operación se realice con al menos 3 horas de anticipación.
+- **Comprobante e integración con Instagram:** Muestra el barbero asignado real y genera mensaje listo para enviar al DM.
 
-## Installation
-
-This is a [Node.js](https://nodejs.org/en/) module available through the
-[npm registry](https://www.npmjs.com/). Installation is done using the
-[`npm install` command](https://docs.npmjs.com/getting-started/installing-npm-packages-locally):
-
-```sh
-$ npm install range-parser
-```
-
-## API
-
-<!-- eslint-disable no-unused-vars -->
-
-```js
-var parseRange = require('range-parser')
-```
-
-### parseRange(size, header, options)
-
-Parse the given `header` string where `size` is the maximum size of the resource.
-An array of ranges will be returned or negative numbers indicating an error parsing.
-
-  * `-2` signals a malformed header string
-  * `-1` signals an unsatisfiable range
-
-<!-- eslint-disable no-undef -->
-
-```js
-// parse header from request
-var range = parseRange(size, req.headers.range)
-
-// the type of the range
-if (range.type === 'bytes') {
-  // the ranges
-  range.forEach(function (r) {
-    // do something with r.start and r.end
-  })
-}
-```
-
-#### Options
-
-These properties are accepted in the options object.
-
-##### combine
-
-Specifies if overlapping & adjacent ranges should be combined, defaults to `false`.
-When `true`, ranges will be combined and returned as if they were specified that
-way in the header.
-
-<!-- eslint-disable no-undef -->
-
-```js
-parseRange(100, 'bytes=50-55,0-10,5-10,56-60', { combine: true })
-// => [
-//      { start: 0,  end: 10 },
-//      { start: 50, end: 60 }
-//    ]
-```
-
-## License
-
-[MIT](LICENSE)
-
-[coveralls-image]: https://badgen.net/coveralls/c/github/jshttp/range-parser/master
-[coveralls-url]: https://coveralls.io/r/jshttp/range-parser?branch=master
-[node-image]: https://badgen.net/npm/node/range-parser
-[node-url]: https://nodejs.org/en/download
-[npm-downloads-image]: https://badgen.net/npm/dm/range-parser
-[npm-url]: https://npmjs.org/package/range-parser
-[npm-version-image]: https://badgen.net/npm/v/range-parser
-[travis-image]: https://badgen.net/travis/jshttp/range-parser/master
-[travis-url]: https://travis-ci.org/jshttp/range-parser
+## Estructura del proyecto
+- `db/schema.sql`: Esquema relacional en PostgreSQL, restricciones `EXCLUDE` y datos semilla.
+- `backend/package.json`: Dependencias del servidor (`express`, `pg`, `cors`, `dotenv`).
+- `backend/.env.example`: Variables de entorno de ejemplo.
+- `backend/src/server.js`: Servidor principal Express.
+- `backend/src/utils/time.js`: Utilidades de zona horaria (`America/Hermosillo`), teléfonos E.164 y folios.
+- `backend/src/routes/appointments.js`: Endpoints de catálogo, disponibilidad, creación, consulta activa, cancelación, reprogramación y reporte diario.
+- `frontend/index.html`: Interfaz completa con Bootstrap 5 en tema oscuro elegante (*Playfair Display* + *Plus Jakarta Sans*).
+- `frontend/js/loadingIndicators.js`: Controlador de spinners de carga.
+- `frontend/js/catrinBookingModule.js`: Lógica de reservas, comprobante e Instagram.
+- `frontend/js/activeAppointments.js`: Consulta de citas activas por teléfono.
+- `frontend/js/rescheduleAppointment.js`: Flujo de reprogramación con regla de 3 horas.
+- `frontend/js/cancelSync.js`: Sincronización entre cancelación y lista de citas activas.
